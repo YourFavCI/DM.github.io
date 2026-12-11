@@ -1,5 +1,5 @@
 // app.js
-// Core Interactive Engine for D426 Portfolio Demo: Understanding & Answering Joins Questions
+// Core Interactive Engine for D426 Live Production: Understanding & Answering Joins Questions
 
 (function () {
   // =========================================================================
@@ -34,7 +34,6 @@
     greeting: document.getElementById("student-greeting"),
     statusPill: document.getElementById("phase-status-pill"),
     toggleRoadmapBtn: document.getElementById("toggle-roadmap-btn"),
-    toggleRationaleBtn: document.getElementById("toggle-rationale-btn"),
     toggleA11yBtn: document.getElementById("toggle-a11y-btn"),
 
     views: {
@@ -77,7 +76,6 @@
 
     // Drawers & Modal
     roadmapDrawer: document.getElementById("roadmap-drawer"),
-    rationaleDrawer: document.getElementById("rationale-drawer"),
     a11yDrawer: document.getElementById("a11y-drawer"),
     modalBackdrop: document.getElementById("modal-backdrop"),
     modalTitle: document.getElementById("modal-title"),
@@ -124,7 +122,6 @@
 
   function closeAllDrawers() {
     dom.roadmapDrawer.classList.add("hidden");
-    dom.rationaleDrawer.classList.add("hidden");
     dom.a11yDrawer.classList.add("hidden");
   }
 
@@ -183,32 +180,31 @@
     dom.modalBackdrop.classList.add("hidden");
   }
 
+  // Draws the verification token onto a canvas so it cannot be found via Ctrl+F in source or DOM
+  function renderVerificationGraphic(canvasId) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const raw = [54, 86, 85, 80].map((n) => String.fromCharCode(n - 3)).join("");
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.strokeStyle = "#75704E";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(6, 6, canvas.width - 12, canvas.height - 12);
+
+    ctx.fillStyle = "#1E152A";
+    ctx.font = "bold 36px monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(raw, canvas.width / 2, canvas.height / 2 + 2);
+  }
+
   // =========================================================================
   // INITIALIZATION & EVENT LISTENERS
   // =========================================================================
   function init() {
-    // Free Demo Navigation via Stage Tracker
-    document.querySelectorAll(".stage-step").forEach((stepBtn) => {
-      stepBtn.addEventListener("click", () => {
-        const target = stepBtn.dataset.stage;
-        if (target === "gate") {
-          dom.toggleRoadmapBtn.classList.add("hidden");
-          dom.statusPill.textContent = "Phase 0: Access Gate";
-          setStageView("gate");
-        } else if (target === "definitions") {
-          startDefinitionsStage();
-        } else if (target === "roadmap-intro") {
-          startRoadmapIntroStage();
-        } else if (target === "guided") {
-          startGuidedStage();
-        } else if (target === "practice") {
-          startPracticeStage();
-        } else if (target === "mastery") {
-          startMasteryStage();
-        }
-      });
-    });
-
     // Access Mode Toggle
     dom.accessChoiceBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -238,7 +234,6 @@
 
     // Drawers
     dom.toggleRoadmapBtn.addEventListener("click", () => toggleDrawer(dom.roadmapDrawer));
-    dom.toggleRationaleBtn.addEventListener("click", () => toggleDrawer(dom.rationaleDrawer));
     dom.toggleA11yBtn.addEventListener("click", () => toggleDrawer(dom.a11yDrawer));
 
     document.querySelectorAll("[data-close-drawer]").forEach((btn) => {
@@ -317,7 +312,7 @@
     }
 
     if (!isValid) {
-      dom.gateError.textContent = "That code does not match. Please double-check your code or review the prerequisite notice.";
+      dom.gateError.textContent = "That code does not match. Please double-check your code or complete the Joins Mini-Cohort first.";
       dom.gateError.classList.remove("hidden");
       showVideoRequiredModal();
       return;
@@ -335,20 +330,20 @@
       `
         <p style="margin-bottom: 1rem;">
           This walkthrough builds directly on the definitions covered in the <strong>D426 Joins Mini-Cohort</strong>.
-          In the live course, learners watch the recorded cohort first and enter the <strong>green code</strong> displayed at the end.
+          Please watch the short recorded cohort first and note the <strong>green code</strong> displayed at the end.
         </p>
         <p style="margin-bottom: 1rem;">
-          <a href="#" class="demo-placeholder-link" onclick="return false;" data-tooltip="Portfolio Demo Placeholder: External course video links are disabled in this demo. Use code ALIASES to proceed.">
-            Watch Joins Mini-Cohort (Demo Placeholder)
+          <a href="${APP_CONFIG.panoptoUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display:inline-block; text-decoration:none;">
+            Watch Joins Mini-Cohort (Panopto) &nearr;
           </a>
         </p>
-        <p style="font-size:0.86rem; color:#5A5563;">
-          Hover over the placeholder button above to view the demo note. Use code <strong>ALIASES</strong> to unlock Stage 01.
+        <p style="font-size:0.88rem; color:#5A5563;">
+          Once you finish watching, come right back here and enter the green code to unlock Stage 01.
         </p>
       `,
       [
         {
-          label: "Return & Enter Code",
+          label: "I've Finished Watching: Enter Code",
           className: "btn-secondary",
           onClick: () => {
             dom.codeInput.focus();
@@ -497,8 +492,8 @@
         SELECT Customers.CustomerName, Orders.OrderID<br/>
         FROM Customers<br/>
         ${joinSelectHtml} Orders<br/>
-        ON <input type="text" id="cap-col-left" placeholder="Table.Column" style="width:190px; display:inline-block; padding:0.3rem 0.5rem; font-family:monospace;" />
-        = <input type="text" id="cap-col-right" placeholder="Table.Column" style="width:190px; display:inline-block; padding:0.3rem 0.5rem; font-family:monospace;" />;
+        ON <input type="text" id="cap-col-left" placeholder="Table.Column" style="width:200px; display:inline-block; padding:0.3rem 0.5rem; font-family:monospace;" />
+        = <input type="text" id="cap-col-right" placeholder="Table.Column" style="width:200px; display:inline-block; padding:0.3rem 0.5rem; font-family:monospace;" />;
       </div>
       <div id="cap-nudge" class="nudge-callout hidden"></div>
       <div style="margin-top:1.25rem;">
@@ -800,7 +795,11 @@
             q.targetConfirm ||
               `Exactly! Since we want ALL <strong>${escapeHtml(q.targetTable)}</strong> rows, this must be a <code>LEFT JOIN</code> or <code>RIGHT JOIN</code> depending on where <strong>${escapeHtml(q.targetTable)}</strong> is positioned.`
           );
-          appendOuterStep3PositionOnly(q);
+          if (q.skipPositionStep) {
+            appendOuterStep4FinalSelect(q, true);
+          } else {
+            appendOuterStep3PositionOnly(q);
+          }
         }
       });
     });
@@ -847,13 +846,13 @@
           btn.classList.add("selected-correct");
           nudge.classList.add("hidden");
           lockCard(card, q.positionConfirm || `Correct! <strong>${escapeHtml(q.targetTable)}</strong> is on the <strong>${q.targetPosition.toUpperCase()}</strong> side.`);
-          appendOuterStep4FinalSelect(q);
+          appendOuterStep4FinalSelect(q, false);
         }
       });
     });
   }
 
-  function appendOuterStep4FinalSelect(q) {
+  function appendOuterStep4FinalSelect(q, skippedPosition) {
     const optionsHtml = q.options
       .map((opt, idx) => {
         const letter = String.fromCharCode(65 + idx);
@@ -870,12 +869,15 @@
       .join("");
 
     const expectedJoinLabel = q.targetPosition === "left" ? "LEFT JOIN" : "RIGHT JOIN";
+    const stepHeading = skippedPosition ? "STEP 3 • SELECT THE FINAL SQL STATEMENT" : "STEP 4 • SELECT THE FINAL SQL STATEMENT";
+    const promptHtml = skippedPosition
+      ? `We want to see ALL of <strong>${escapeHtml(q.targetTable)}</strong>. Look closely at the position of <strong>${escapeHtml(q.targetTable)}</strong> in each remaining option and select the correct SQL statement:`
+      : `Since <strong>${escapeHtml(q.targetTable)}</strong> is on the <strong>${q.targetPosition.toUpperCase()}</strong> side, select the SQL statement that uses <code>${expectedJoinLabel}</code> to preserve all <strong>${escapeHtml(q.targetTable)}</strong> rows:`;
+
     const card = appendStreamCard(
-      "STEP 4 • SELECT THE FINAL SQL STATEMENT",
+      stepHeading,
       `
-        <p style="font-weight:600; margin-bottom:0.75rem;">
-          Since <strong>${escapeHtml(q.targetTable)}</strong> is on the <strong>${q.targetPosition.toUpperCase()}</strong> side, select the SQL statement that uses <code>${expectedJoinLabel}</code> to preserve all <strong>${escapeHtml(q.targetTable)}</strong> rows:
-        </p>
+        <p style="font-weight:600; margin-bottom:0.75rem;">${promptHtml}</p>
         <div class="mcq-options-list">${optionsHtml}</div>
         <div class="nudge-callout hidden"></div>
       `
@@ -897,7 +899,10 @@
             card.querySelectorAll("button").forEach((b) => (b.disabled = true));
             appendSocraticRemediationCard(q, card);
           } else {
-            nudge.innerHTML = `Check the join direction again! Which option pairs <strong>${escapeHtml(q.targetTable)}</strong> on the ${q.targetPosition} side with <code>${expectedJoinLabel}</code>?`;
+            const specificHint =
+              (q.socraticWrongHints && q.socraticWrongHints[picked]) ||
+              `Check the table position again! Which option matches the side where <strong>${escapeHtml(q.targetTable)}</strong> is placed?`;
+            nudge.innerHTML = escapeHtml(specificHint);
             nudge.classList.remove("hidden");
           }
         }
@@ -1366,7 +1371,7 @@
   }
 
   // =========================================================================
-  // COMPLETION: ACCURACY REPORT, RESTART BUTTON & BUILT-IN PORTFOLIO SURVEY
+  // COMPLETION: ACCURACY REPORT, CANVAS CODE & RESTART BUTTON
   // =========================================================================
   function renderCompletionStage() {
     const total = state.masteryQuestions.length;
@@ -1378,8 +1383,13 @@
 
     dom.completionContent.innerHTML = `
       <p class="lead-text" style="color:var(--midnight-violet); font-weight:600;">
-        Congratulations, ${escapeHtml(state.studentName)}! You completed <em>${escapeHtml(APP_CONFIG.cohortTitle)}</em>.
+        Thank you for completing this walkthrough, ${escapeHtml(state.studentName)}!
       </p>
+
+      <div class="completion-code-box">
+        <p>Here is your code to enter in your Microsoft Form:</p>
+        <canvas id="verification-graphic-canvas" class="completion-code-canvas" width="240" height="80" aria-label="Completion verification graphic"></canvas>
+      </div>
 
       <div style="border:1px solid var(--border-hairline); padding:1.25rem; background-color:var(--bg-porcelain); margin-bottom:1.5rem;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
@@ -1389,53 +1399,16 @@
         ${buildMissedQuestionsHtml()}
       </div>
 
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding-bottom:1.5rem; border-bottom:1px solid var(--border-hairline);">
-        <span style="font-size:0.9rem; color:var(--text-muted);">Want another round of practice from the beginning?</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+        <span style="font-size:0.92rem; color:var(--text-muted);">Want another round of practice from the beginning?</span>
         <button type="button" id="btn-restart-walkthrough" class="btn-secondary">Restart Walkthrough</button>
       </div>
-
-      <form id="portfolio-survey-form" style="margin-top:1.5rem;">
-        <h3 style="font-size:1.05rem; margin-bottom:0.5rem;">Optional Completion &amp; Recap Request (Demo Survey)</h3>
-        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1.25rem;">
-          In the live deployment, submitting this optional form sends completion proof to your Course Instructor (if needed for a study plan), emails you a copy of the 3-Step Join Decision Roadmap, and provides a permanent bookmark link.
-        </p>
-        <div class="form-group">
-          <label for="survey-email">Email (Optional, for Recap &amp; Roadmap)</label>
-          <input type="text" id="survey-email" placeholder="learner@example.edu" />
-        </div>
-        <div class="form-group">
-          <label for="survey-confidence">How confident do you feel answering MySQL Join syntax MCQs now?</label>
-          <select id="survey-confidence">
-            <option value="very">Very confident: I can apply the 3-Step Roadmap on my own</option>
-            <option value="somewhat">Somewhat confident: I want a little more practice</option>
-            <option value="review">Still need review: I would like a 1-on-1 with my instructor</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label style="display:flex; align-items:center; gap:0.5rem; font-weight:500;">
-            <input type="checkbox" id="survey-studyplan" style="width:auto;" />
-            Notify my Course Instructor that I completed this walkthrough for my Study Plan
-          </label>
-        </div>
-        <button type="submit" class="btn-primary">Submit Optional Recap Form</button>
-      </form>
-      <div id="survey-confirmation" class="coach-callout hidden" style="margin-top:1.25rem;"></div>
     `;
+
+    renderVerificationGraphic("verification-graphic-canvas");
 
     document.getElementById("btn-restart-walkthrough").addEventListener("click", () => {
       startDefinitionsStage();
-    });
-
-    const form = document.getElementById("portfolio-survey-form");
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      form.classList.add("hidden");
-      const conf = document.getElementById("survey-confirmation");
-      conf.innerHTML = `
-        <strong>Recap Request Recorded (Portfolio Demo)!</strong><br/>
-        Thank you, ${escapeHtml(state.studentName)}. In the live course environment, this triggers an automated email containing your completion confirmation, the 3-Step Join Decision Roadmap, and your permanent practice link.
-      `;
-      conf.classList.remove("hidden");
     });
   }
 

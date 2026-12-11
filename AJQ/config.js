@@ -1,13 +1,15 @@
 // config.js
-// Portfolio Demo Configuration for D426 Joins Walkthrough
+// Live Production Configuration for D426 Joins Walkthrough
 
 const APP_CONFIG = {
   courseCode: "D426",
   cohortTitle: "Understanding & Answering Joins Questions",
-  demoBadgeText: "Portfolio Demo",
 
-  // Access Codes (Case-insensitive)
+  // Prerequisite Panopto Mini-Cohort
+  panoptoUrl: "https://wgu.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=2462ca23-7d1a-40e5-818a-b386014ea956",
   videoCode: "ALIASES",
+
+  // 10 Rotating Course Instructor Access Codes (Case-insensitive)
   instructorCodes: [
     "JOINPRO1",
     "JOINCLUE2",

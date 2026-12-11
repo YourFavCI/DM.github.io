@@ -12,15 +12,11 @@
   <header class="top-utility-bar">
     <div class="utility-left">
       <span id="student-greeting" class="greeting-text">Welcome, Learner</span>
-      <span id="demo-badge" class="demo-tag">Portfolio Demo</span>
     </div>
     <div class="utility-right">
       <span id="phase-status-pill" class="status-pill">Phase 0: Access Gate</span>
       <button id="toggle-roadmap-btn" class="btn-outline-sm hidden" type="button">
         Decision Roadmap
-      </button>
-      <button id="toggle-rationale-btn" class="btn-outline-sm" type="button">
-        Design Rationale
       </button>
       <button id="toggle-a11y-btn" class="btn-outline-sm" type="button" aria-label="Open Accessibility Options">
         Accessibility
@@ -28,43 +24,42 @@
     </div>
   </header>
 
-  <!-- COHORT HEADER & CLICKABLE STAGE TRACKER -->
+  <!-- COHORT HEADER & LOCKED STAGE TRACKER -->
   <section class="cohort-header">
     <p class="course-tag">D426 DATA MANAGEMENT FOUNDATIONS &bull; INTERACTIVE WALKTHROUGH</p>
     <h1 id="main-cohort-title" class="cohort-title">Understanding &amp; Answering Joins Questions</h1>
 
     <nav class="stage-tracker" aria-label="Activity Progress">
-      <button type="button" class="stage-step active" data-stage="gate">
+      <div class="stage-step active" data-stage="gate">
         <span class="stage-num">00</span>
         <span class="stage-label">Access Gate</span>
-      </button>
+      </div>
       <div class="stage-connector"></div>
-      <button type="button" class="stage-step" data-stage="definitions">
+      <div class="stage-step" data-stage="definitions">
         <span class="stage-num">01</span>
         <span class="stage-label">Definitions</span>
-      </button>
+      </div>
       <div class="stage-connector"></div>
-      <button type="button" class="stage-step" data-stage="roadmap-intro">
+      <div class="stage-step" data-stage="roadmap-intro">
         <span class="stage-num">02</span>
         <span class="stage-label">Roadmap</span>
-      </button>
+      </div>
       <div class="stage-connector"></div>
-      <button type="button" class="stage-step" data-stage="guided">
+      <div class="stage-step" data-stage="guided">
         <span class="stage-num">03</span>
         <span class="stage-label">Guided (3)</span>
-      </button>
+      </div>
       <div class="stage-connector"></div>
-      <button type="button" class="stage-step" data-stage="practice">
+      <div class="stage-step" data-stage="practice">
         <span class="stage-num">04</span>
         <span class="stage-label">Practice (7)</span>
-      </button>
+      </div>
       <div class="stage-connector"></div>
-      <button type="button" class="stage-step" data-stage="mastery">
+      <div class="stage-step" data-stage="mastery">
         <span class="stage-num">05</span>
         <span class="stage-label">Mastery (10)</span>
-      </button>
+      </div>
     </nav>
-    <p class="demo-nav-note">Demo Navigation: Click any stage above to jump directly to that section.</p>
   </section>
 
   <!-- MAIN IMMERSIVE WORKSPACE -->
@@ -91,7 +86,7 @@
           <div class="access-options-grid">
             <button type="button" class="access-choice-btn active" data-mode="video">
               <strong>I completed the Joins Mini-Cohort</strong>
-              <span>I have the green code from the end of the recorded video.</span>
+              <span>I have the green code from the end of the Panopto video.</span>
             </button>
             <button type="button" class="access-choice-btn" data-mode="instructor">
               <strong>Instructor Referral</strong>
@@ -113,7 +108,6 @@
           <button type="button" id="btn-no-code" class="btn-secondary">
             I do not have a code
           </button>
-          <span class="demo-hint">Demo Code: ALIASES</span>
         </div>
       </div>
     </section>
@@ -220,7 +214,7 @@
       </div>
     </section>
 
-    <!-- COMPLETION & OPTIONAL PORTFOLIO SURVEY -->
+    <!-- COMPLETION & MASTERY REPORT -->
     <section id="view-completion" class="panel-card hidden">
       <div class="panel-header-strip">
         <h2>Walkthrough Complete</h2>
@@ -280,46 +274,7 @@
     </div>
   </aside>
 
-  <!-- SLIDE-OVER 2: DESIGN RATIONALE DRAWER -->
-  <aside id="rationale-drawer" class="drawer-panel hidden" aria-label="Instructional Design Rationale">
-    <div class="drawer-header">
-      <div>
-        <span class="drawer-kicker">PORTFOLIO DOCUMENTATION</span>
-        <h3>Instructional Design Rationale</h3>
-      </div>
-      <button type="button" class="btn-icon-close" data-close-drawer="rationale-drawer" aria-label="Close Design Rationale">&times;</button>
-    </div>
-    <div class="drawer-body">
-      <p class="drawer-intro">This interactive lab applies five core learning science and instructional design principles:</p>
-
-      <div class="rationale-card">
-        <h4>1. Retrieval Practice</h4>
-        <p>Stage 01 requires blind recall of 8 foundational definitions without showing answer keys, paired with a 2-question refresher loop if the Visual Table Capstone is missed.</p>
-      </div>
-
-      <div class="rationale-card">
-        <h4>2. Cognitive Load Management</h4>
-        <p>SQL answer choices stay hidden until learners confirm they read the prompt. Visual mini-tables ground abstract relationships, eliminated options are crossed out, and steps stack vertically so learners do not hold prior logic in working memory.</p>
-      </div>
-
-      <div class="rationale-card">
-        <h4>3. Scaffolding (Gradual Release)</h4>
-        <p>Follows an "I Do / We Do / You Do" fade: Stage 03 provides full step-by-step dissection with visual tables, Stage 04 fades to optional Roadmap and on-demand guided hints, and Stage 05 removes hints for independent mastery.</p>
-      </div>
-
-      <div class="rationale-card">
-        <h4>4. Socratic Approach</h4>
-        <p>Wrong answers trigger targeted diagnostic questions (such as testing the definition of RIGHT JOIN or asking what INNER JOIN excludes) so learners identify their own misconception instead of passively reading an answer key.</p>
-      </div>
-
-      <div class="rationale-card">
-        <h4>5. Assessment Design</h4>
-        <p>Combines prerequisite gating, mastery-based strikeout thresholds (8 correct before 4 misses), table-position distractor traps (LEFT vs. RIGHT), and a 10-question randomized mastery check with a 3-miss stop rule.</p>
-      </div>
-    </div>
-  </aside>
-
-  <!-- SLIDE-OVER 3: ACCESSIBILITY PANE -->
+  <!-- SLIDE-OVER 2: ACCESSIBILITY PANE -->
   <aside id="a11y-drawer" class="drawer-panel hidden" aria-label="Accessibility Controls">
     <div class="drawer-header">
       <div>

@@ -1,5 +1,5 @@
 // data-walkthrough.js
-// Stages 03 (Guided with Visual Tables), 04 (Practice with Socratic Feedback), and 05 (10-Question Mastery)
+// Stages 03 (Guided), 04 (Practice), and 05 (10-Question Mastery)
 
 const WALKTHROUGH_DATA = {
   // =========================================================================
@@ -29,10 +29,10 @@ const WALKTHROUGH_DATA = {
         }
       ],
       options: [
-        "SELECT * FROM Employee FULL JOIN Department ON Employee.DeptID = Department.DeptID;",
-        "SELECT * FROM Employee INNER JOIN Department ON Employee.DeptID = Department.DeptID;",
-        "SELECT * FROM Employee LEFT JOIN Department ON Employee.DeptID = Department.DeptID;",
-        "SELECT * FROM Employee RIGHT JOIN Department ON Employee.DeptID = Department.DeptID;"
+        "SELECT Employee.EmpName, Department.DeptName FROM Employee FULL JOIN Department ON Employee.DeptID = Department.DeptID;",
+        "SELECT Employee.EmpName, Department.DeptName FROM Employee INNER JOIN Department ON Employee.DeptID = Department.DeptID;",
+        "SELECT Employee.EmpName, Department.DeptName FROM Employee LEFT JOIN Department ON Employee.DeptID = Department.DeptID;",
+        "SELECT Employee.EmpName, Department.DeptName FROM Employee RIGHT JOIN Department ON Employee.DeptID = Department.DeptID;"
       ],
       correctIndex: 1,
       eliminatedIndices: [0, 2, 3],
@@ -112,10 +112,10 @@ const WALKTHROUGH_DATA = {
         }
       ],
       options: [
-        "SELECT * FROM Employee E INNER JOIN Employee M ON E.ManagerID = M.ID;",
-        "SELECT * FROM Employee E RIGHT JOIN Department D ON E.DeptID = D.ID;",
-        "SELECT * FROM Employee E LEFT JOIN Employee M ON E.ManagerID = M.ID;",
-        "SELECT * FROM Employee E CROSS JOIN Employee M;"
+        "SELECT E.EmpName, M.EmpName FROM Employee E INNER JOIN Employee M ON E.ManagerID = M.ID;",
+        "SELECT E.EmpName, D.DeptName FROM Employee E RIGHT JOIN Department D ON E.DeptID = D.ID;",
+        "SELECT E.EmpName, M.EmpName FROM Employee E LEFT JOIN Employee M ON E.ManagerID = M.ID;",
+        "SELECT E.EmpName, M.EmpName FROM Employee E CROSS JOIN Employee M;"
       ],
       correctIndex: 2,
       eliminatedIndices: [0, 3],
@@ -126,7 +126,7 @@ const WALKTHROUGH_DATA = {
   ],
 
   // =========================================================================
-  // STAGE 04: 7 SCAFFOLDED PRACTICE QUESTIONS (With Socratic Wrong-Answer Nudges)
+  // STAGE 04: 7 SCAFFOLDED PRACTICE QUESTIONS
   // =========================================================================
   practice: [
     {
@@ -135,10 +135,10 @@ const WALKTHROUGH_DATA = {
       showRoadmap: true,
       stem: "Which SQL statement performs a join between Course and Department to include all departments regardless of whether they offer any courses?",
       options: [
-        "SELECT * FROM Course FULL JOIN Department ON Course.DeptID = Department.DeptID;",
-        "SELECT * FROM Course INNER JOIN Department ON Course.DeptID = Department.DeptID;",
-        "SELECT * FROM Course LEFT JOIN Department ON Course.DeptID = Department.DeptID;",
-        "SELECT * FROM Course RIGHT JOIN Department ON Course.DeptID = Department.DeptID;"
+        "SELECT Course.Title, Department.DeptName FROM Course FULL JOIN Department ON Course.DeptID = Department.DeptID;",
+        "SELECT Course.Title, Department.DeptName FROM Course INNER JOIN Department ON Course.DeptID = Department.DeptID;",
+        "SELECT Course.Title, Department.DeptName FROM Course LEFT JOIN Department ON Course.DeptID = Department.DeptID;",
+        "SELECT Course.Title, Department.DeptName FROM Course RIGHT JOIN Department ON Course.DeptID = Department.DeptID;"
       ],
       correctIndex: 3,
       eliminatedIndices: [0, 1],
@@ -161,13 +161,14 @@ const WALKTHROUGH_DATA = {
     {
       id: "p-2",
       type: "outer",
+      skipPositionStep: true,
       showRoadmap: true,
       stem: "Which SQL statement performs a join between Student and Club to include all students, even if they are not registered in any club?",
       options: [
-        "SELECT * FROM Student LEFT JOIN Club ON Student.ClubID = Club.ClubID;",
-        "SELECT * FROM Student RIGHT JOIN Club ON Student.ClubID = Club.ClubID;",
-        "SELECT * FROM Student INNER JOIN Club ON Student.ClubID = Club.ClubID;",
-        "SELECT * FROM Club LEFT JOIN Student ON Club.ClubID = Student.ClubID;"
+        "SELECT Student.StudentName, Club.ClubName FROM Student LEFT JOIN Club ON Student.ClubID = Club.ClubID;",
+        "SELECT Student.StudentName, Club.ClubName FROM Student RIGHT JOIN Club ON Student.ClubID = Club.ClubID;",
+        "SELECT Student.StudentName, Club.ClubName FROM Student INNER JOIN Club ON Student.ClubID = Club.ClubID;",
+        "SELECT Student.StudentName, Club.ClubName FROM Club LEFT JOIN Student ON Club.ClubID = Student.ClubID;"
       ],
       correctIndex: 0,
       eliminatedIndices: [2],
@@ -178,8 +179,6 @@ const WALKTHROUGH_DATA = {
       targetPosition: "left",
       matchNudge: "The phrase 'even if they are not registered in any club' means we must keep unmatched students, not just matching records.",
       targetNudge: "Look at the prompt: we want ALL students, not all clubs.",
-      positionPrompt: "In Option A (Student LEFT JOIN Club), which side of the JOIN keyword is Student written on?",
-      positionConfirm: "Right! Student is on the LEFT side in Option A.",
       socraticWrongHints: {
         1: "You picked RIGHT JOIN in 'FROM Student RIGHT JOIN Club'. Which table is on the right side there? That query would return all Clubs, not all Students.",
         2: "You picked INNER JOIN, which only returns matching rows. Would students who are not registered in any club appear in an INNER JOIN?",
@@ -211,13 +210,14 @@ const WALKTHROUGH_DATA = {
     {
       id: "p-4",
       type: "outer",
+      skipPositionStep: true,
       showRoadmap: true,
       stem: "Which SQL statement performs a join between Author and Book to return all authors, including authors who have not yet published a book?",
       options: [
-        "SELECT * FROM Book INNER JOIN Author ON Book.AuthorID = Author.AuthorID;",
-        "SELECT * FROM Book LEFT JOIN Author ON Book.AuthorID = Author.AuthorID;",
-        "SELECT * FROM Author RIGHT JOIN Book ON Author.AuthorID = Author.AuthorID;",
-        "SELECT * FROM Book RIGHT JOIN Author ON Book.AuthorID = Author.AuthorID;"
+        "SELECT Author.AuthorName, Book.Title FROM Book INNER JOIN Author ON Book.AuthorID = Author.AuthorID;",
+        "SELECT Author.AuthorName, Book.Title FROM Book LEFT JOIN Author ON Book.AuthorID = Author.AuthorID;",
+        "SELECT Author.AuthorName, Book.Title FROM Author RIGHT JOIN Book ON Author.AuthorID = Author.AuthorID;",
+        "SELECT Author.AuthorName, Book.Title FROM Book RIGHT JOIN Author ON Book.AuthorID = Author.AuthorID;"
       ],
       correctIndex: 3,
       eliminatedIndices: [0],
@@ -228,8 +228,6 @@ const WALKTHROUGH_DATA = {
       targetPosition: "right",
       matchNudge: "'Including authors who have not yet published a book' tells us we need unmatched rows from Author.",
       targetNudge: "We want to see ALL rows from Author, even without a matching Book.",
-      positionPrompt: "In Option D (FROM Book RIGHT JOIN Author), which side of the JOIN keyword is Author written on?",
-      positionConfirm: "Correct! Author is on the RIGHT side in Option D.",
       socraticWrongHints: {
         0: "INNER JOIN only returns authors who HAVE published a book. What about authors who have not yet published one?",
         1: "Look at the left table in Option B: 'FROM Book LEFT JOIN Author'. That returns all Books, not all Authors!",
@@ -240,6 +238,7 @@ const WALKTHROUGH_DATA = {
     {
       id: "p-5",
       type: "outer",
+      skipPositionStep: true,
       showRoadmap: true,
       stem: "Which SQL statement performs a join between Project and Employee to list all employees, regardless of whether they are currently assigned to a project?",
       options: [
@@ -257,8 +256,6 @@ const WALKTHROUGH_DATA = {
       targetPosition: "left",
       matchNudge: "'Regardless of whether they are currently assigned' means we need unmatched employees, not just matches.",
       targetNudge: "The prompt asks to list ALL employees, even though Project is mentioned first in the sentence.",
-      positionPrompt: "In Option B (FROM Employee LEFT JOIN Project), which side of the JOIN keyword is Employee written on?",
-      positionConfirm: "Correct! Employee is on the LEFT side in Option B.",
       socraticWrongHints: {
         0: "Look at the left table in Option A: 'FROM Project LEFT JOIN Employee'. That keeps all Projects, not all Employees.",
         2: "Look at the right table in Option C: 'FROM Employee RIGHT JOIN Project'. That keeps all Projects instead of all Employees.",
@@ -272,10 +269,10 @@ const WALKTHROUGH_DATA = {
       showRoadmap: true,
       stem: "Which SQL statement performs a join between Product and Supplier to list only products that have an assigned supplier?",
       options: [
-        "SELECT * FROM Product FULL JOIN Supplier ON Product.SupplierID = Supplier.SupplierID;",
-        "SELECT * FROM Product LEFT JOIN Supplier ON Product.SupplierID = Supplier.SupplierID;",
-        "SELECT * FROM Product RIGHT JOIN Supplier ON Product.SupplierID = Supplier.SupplierID;",
-        "SELECT * FROM Product INNER JOIN Supplier ON Product.SupplierID = Supplier.SupplierID;"
+        "SELECT Product.ProductName, Supplier.CompanyName FROM Product FULL JOIN Supplier ON Product.SupplierID = Supplier.SupplierID;",
+        "SELECT Product.ProductName, Supplier.CompanyName FROM Product LEFT JOIN Supplier ON Product.SupplierID = Supplier.SupplierID;",
+        "SELECT Product.ProductName, Supplier.CompanyName FROM Product RIGHT JOIN Supplier ON Product.SupplierID = Supplier.SupplierID;",
+        "SELECT Product.ProductName, Supplier.CompanyName FROM Product INNER JOIN Supplier ON Product.SupplierID = Supplier.SupplierID;"
       ],
       correctIndex: 3,
       eliminatedIndices: [0, 1, 2],
@@ -320,10 +317,10 @@ const WALKTHROUGH_DATA = {
       showRoadmap: true,
       stem: "Which SQL statement performs a join between Flight and Airline to include all airlines, regardless of whether they currently have scheduled flights?",
       options: [
-        "SELECT * FROM Flight LEFT JOIN Airline ON Flight.AirlineID = Airline.AirlineID;",
-        "SELECT * FROM Airline RIGHT JOIN Flight ON Airline.AirlineID = Flight.AirlineID;",
-        "SELECT * FROM Airline LEFT JOIN Flight ON Airline.AirlineID = Flight.AirlineID;",
-        "SELECT * FROM Airline INNER JOIN Flight ON Airline.AirlineID = Flight.AirlineID;"
+        "SELECT Airline.AirlineName, Flight.FlightNum FROM Flight LEFT JOIN Airline ON Flight.AirlineID = Airline.AirlineID;",
+        "SELECT Airline.AirlineName, Flight.FlightNum FROM Airline RIGHT JOIN Flight ON Airline.AirlineID = Flight.AirlineID;",
+        "SELECT Airline.AirlineName, Flight.FlightNum FROM Airline LEFT JOIN Flight ON Airline.AirlineID = Flight.AirlineID;",
+        "SELECT Airline.AirlineName, Flight.FlightNum FROM Airline INNER JOIN Flight ON Airline.AirlineID = Flight.AirlineID;"
       ],
       correctIndex: 2,
       explanation: "We want ALL Airline rows. Placing Airline on the left side of LEFT JOIN preserves every airline, even those without scheduled flights."
@@ -346,10 +343,10 @@ const WALKTHROUGH_DATA = {
       showRoadmap: true,
       stem: "Which SQL statement performs a join between Enrollment and Student to include all students, regardless of whether they are enrolled in a class?",
       options: [
-        "SELECT * FROM Enrollment LEFT JOIN Student ON Enrollment.StudentID = Student.StudentID;",
-        "SELECT * FROM Student RIGHT JOIN Enrollment ON Student.StudentID = Enrollment.StudentID;",
-        "SELECT * FROM Enrollment RIGHT JOIN Student ON Enrollment.StudentID = Student.StudentID;",
-        "SELECT * FROM Enrollment INNER JOIN Student ON Enrollment.StudentID = Student.StudentID;"
+        "SELECT Student.StudentName, Enrollment.CourseID FROM Enrollment LEFT JOIN Student ON Enrollment.StudentID = Student.StudentID;",
+        "SELECT Student.StudentName, Enrollment.CourseID FROM Student RIGHT JOIN Enrollment ON Student.StudentID = Enrollment.StudentID;",
+        "SELECT Student.StudentName, Enrollment.CourseID FROM Enrollment RIGHT JOIN Student ON Enrollment.StudentID = Student.StudentID;",
+        "SELECT Student.StudentName, Enrollment.CourseID FROM Enrollment INNER JOIN Student ON Enrollment.StudentID = Student.StudentID;"
       ],
       correctIndex: 2,
       explanation: "We need ALL rows from Student. In Enrollment RIGHT JOIN Student, Student is on the right side of RIGHT JOIN."
@@ -359,10 +356,10 @@ const WALKTHROUGH_DATA = {
       showRoadmap: true,
       stem: "Which SQL statement performs a join between Property and Agent to return all properties, even if a property has not yet been assigned to an agent?",
       options: [
-        "SELECT * FROM Agent LEFT JOIN Property ON Agent.AgentID = Property.AgentID;",
-        "SELECT * FROM Property RIGHT JOIN Agent ON Property.AgentID = Agent.AgentID;",
-        "SELECT * FROM Property LEFT JOIN Agent ON Property.AgentID = Agent.AgentID;",
-        "SELECT * FROM Property FULL JOIN Agent ON Property.AgentID = Agent.AgentID;"
+        "SELECT Property.Address, Agent.AgentName FROM Agent LEFT JOIN Property ON Agent.AgentID = Property.AgentID;",
+        "SELECT Property.Address, Agent.AgentName FROM Property RIGHT JOIN Agent ON Property.AgentID = Agent.AgentID;",
+        "SELECT Property.Address, Agent.AgentName FROM Property LEFT JOIN Agent ON Property.AgentID = Agent.AgentID;",
+        "SELECT Property.Address, Agent.AgentName FROM Property FULL JOIN Agent ON Property.AgentID = Agent.AgentID;"
       ],
       correctIndex: 2,
       explanation: "We want ALL Property rows. Property LEFT JOIN Agent places Property on the left side of LEFT JOIN."
@@ -372,10 +369,10 @@ const WALKTHROUGH_DATA = {
       showRoadmap: false,
       stem: "Which SQL statement performs an outer self-join on the Course table to list courses and their prerequisite courses?",
       options: [
-        "SELECT * FROM Course C1 INNER JOIN Course C2 ON C1.PrereqID = C2.CourseID;",
-        "SELECT * FROM Course C1 LEFT JOIN Department D ON C1.DeptID = D.DeptID;",
-        "SELECT * FROM Course C1 LEFT JOIN Course C2 ON C1.PrereqID = C2.CourseID;",
-        "SELECT * FROM Course C1 FULL JOIN Course C2 ON C1.PrereqID = C2.CourseID;"
+        "SELECT C1.CourseName, C2.CourseName FROM Course C1 INNER JOIN Course C2 ON C1.PrereqID = C2.CourseID;",
+        "SELECT C1.CourseName, D.DeptName FROM Course C1 LEFT JOIN Department D ON C1.DeptID = D.DeptID;",
+        "SELECT C1.CourseName, C2.CourseName FROM Course C1 LEFT JOIN Course C2 ON C1.PrereqID = C2.CourseID;",
+        "SELECT C1.CourseName, C2.CourseName FROM Course C1 FULL JOIN Course C2 ON C1.PrereqID = C2.CourseID;"
       ],
       correctIndex: 2,
       explanation: "Course C1 LEFT JOIN Course C2 uses a MySQL-supported outer join (LEFT JOIN) and joins Course to itself using aliases C1 and C2. FULL JOIN is not supported in MySQL."
@@ -385,10 +382,10 @@ const WALKTHROUGH_DATA = {
       showRoadmap: true,
       stem: "Which SQL statement performs a join between Review and Restaurant to include all restaurants, regardless of whether they have received any reviews?",
       options: [
-        "SELECT * FROM Review LEFT JOIN Restaurant ON Review.RestID = Restaurant.RestID;",
-        "SELECT * FROM Review RIGHT JOIN Restaurant ON Review.RestID = Restaurant.RestID;",
-        "SELECT * FROM Restaurant RIGHT JOIN Review ON Restaurant.RestID = Review.RestID;",
-        "SELECT * FROM Review INNER JOIN Restaurant ON Review.RestID = Restaurant.RestID;"
+        "SELECT Restaurant.Name, Review.Rating FROM Review LEFT JOIN Restaurant ON Review.RestID = Restaurant.RestID;",
+        "SELECT Restaurant.Name, Review.Rating FROM Review RIGHT JOIN Restaurant ON Review.RestID = Restaurant.RestID;",
+        "SELECT Restaurant.Name, Review.Rating FROM Restaurant RIGHT JOIN Review ON Restaurant.RestID = Review.RestID;",
+        "SELECT Restaurant.Name, Review.Rating FROM Review INNER JOIN Restaurant ON Review.RestID = Restaurant.RestID;"
       ],
       correctIndex: 1,
       explanation: "We want ALL Restaurant rows. In Review RIGHT JOIN Restaurant, Restaurant is on the right side of RIGHT JOIN."
@@ -398,10 +395,10 @@ const WALKTHROUGH_DATA = {
       showRoadmap: true,
       stem: "Which SQL statement performs a join between Member and Workout to list all members, even if they have not logged a workout yet?",
       options: [
-        "SELECT * FROM Member LEFT JOIN Workout ON Member.MemberID = Workout.MemberID;",
-        "SELECT * FROM Member RIGHT JOIN Workout ON Member.MemberID = Workout.MemberID;",
-        "SELECT * FROM Workout LEFT JOIN Member ON Workout.MemberID = Member.MemberID;",
-        "SELECT * FROM Member INNER JOIN Workout ON Member.MemberID = Workout.MemberID;"
+        "SELECT Member.FullName, Workout.WorkoutDate FROM Member LEFT JOIN Workout ON Member.MemberID = Workout.MemberID;",
+        "SELECT Member.FullName, Workout.WorkoutDate FROM Member RIGHT JOIN Workout ON Member.MemberID = Workout.MemberID;",
+        "SELECT Member.FullName, Workout.WorkoutDate FROM Workout LEFT JOIN Member ON Workout.MemberID = Member.MemberID;",
+        "SELECT Member.FullName, Workout.WorkoutDate FROM Member INNER JOIN Workout ON Member.MemberID = Workout.MemberID;"
       ],
       correctIndex: 0,
       explanation: "We want ALL Member rows. Member LEFT JOIN Workout keeps every member from the left table and attaches matching workouts."
@@ -424,10 +421,10 @@ const WALKTHROUGH_DATA = {
       showRoadmap: true,
       stem: "Which SQL statement performs a join between Shipment and Warehouse to include all warehouses, even if no shipments have left a warehouse yet?",
       options: [
-        "SELECT * FROM Shipment LEFT JOIN Warehouse ON Shipment.WarehouseID = Warehouse.WarehouseID;",
-        "SELECT * FROM Warehouse RIGHT JOIN Shipment ON Warehouse.WarehouseID = Shipment.WarehouseID;",
-        "SELECT * FROM Shipment RIGHT JOIN Warehouse ON Shipment.WarehouseID = Warehouse.WarehouseID;",
-        "SELECT * FROM Shipment INNER JOIN Warehouse ON Shipment.WarehouseID = Warehouse.WarehouseID;"
+        "SELECT Warehouse.Location, Shipment.ShipDate FROM Shipment LEFT JOIN Warehouse ON Shipment.WarehouseID = Warehouse.WarehouseID;",
+        "SELECT Warehouse.Location, Shipment.ShipDate FROM Warehouse RIGHT JOIN Shipment ON Warehouse.WarehouseID = Shipment.WarehouseID;",
+        "SELECT Warehouse.Location, Shipment.ShipDate FROM Shipment RIGHT JOIN Warehouse ON Shipment.WarehouseID = Warehouse.WarehouseID;",
+        "SELECT Warehouse.Location, Shipment.ShipDate FROM Shipment INNER JOIN Warehouse ON Shipment.WarehouseID = Warehouse.WarehouseID;"
       ],
       correctIndex: 2,
       explanation: "We want ALL Warehouse rows. Shipment RIGHT JOIN Warehouse places Warehouse on the right side of RIGHT JOIN."
